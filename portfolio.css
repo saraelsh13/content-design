@@ -87,3 +87,5 @@ h1,h2,h3{font-family:var(--sans);font-weight:500;letter-spacing:-.047em}h1{font-
 .work-accordion-body{padding:0 1.1rem .6rem}
 .work-accordion-body .worklist{margin:0}
 @media(max-width:560px){.work-accordion>summary{padding:.85rem}.work-accordion-body{padding:0 .85rem .45rem}.work-accordion>summary small{font-size:.7rem}}
+
+.portfolio-path{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .5rem;padding-block:.55rem;font-size:.9rem;line-height:1.5}.portfolio-path a{padding-block:.2rem;text-decoration:underline;text-underline-offset:.22em}.portfolio-path [aria-current]{font-weight:650}.portfolio-path-related{padding-top:0;margin-bottom:.25rem}

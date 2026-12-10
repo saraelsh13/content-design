@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn scattered credential instructions into a deployment-specific path to a first request.">
+<title>Onboard developers to the watsonx API | Sara Elsharawy</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell bar"><a class="brand" href="../index.html">Sara Elsharawy</a><nav aria-label="Main navigation"><a href="../work.html" aria-current="location">Work</a><a href="../skills.html">Skills</a><a href="../tools.html">Tools</a><a href="../journey.html">Journey</a><a href="../editorial.html">Cohere Editorial</a></nav></div></header><div class="tech-nav"><nav class="shell" aria-label="Technical writing section"><a href="./">Technical writing</a><a href="work.html" aria-current="location">Case studies</a><a href="practice.html">Documentation practice</a></nav></div>
+<main id="main" tabindex="-1">
+<nav class="shell breadcrumb" aria-label="Breadcrumb">
+<ol>
+<li><a href="../index.html">Portfolio</a></li><li><a href="./">Technical writing</a>
+</li>
+<li><a href="work.html">Case studies</a>
+</li>
+<li aria-current="page">Onboard developers to the watsonx API</li>
+</ol>
+</nav>
+<header class="page-head">
+<div class="shell">
+<p class="eyebrow">IBM · Professional case study</p>
+<h1>Onboard developers to the watsonx API</h1>
+<p class="lede">Turn scattered credential instructions into a deployment-specific path to a first request.</p>
+<dl class="facts">
+<div>
+<dt>Audience</dt>
+<dd>Developers making a first API call</dd>
+</div>
+<div>
+<dt>My contribution</dt>
+<dd>Workflow rewrite, examples, and technical review</dd>
+</div>
+<div>
+<dt>Evidence</dt>
+<dd>Observed failure and Engineering validation</dd>
+</div>
+</dl>
+</div>
+</header>
+<div class="shell layout">
+<nav class="toc" aria-labelledby="toc-label">
+<p id="toc-label">On this page</p>
+<ul>
+<li><a href="#problem">Where the first request failed</a>
+</li>
+<li><a href="#decision">Separate the deployment paths</a>
+</li>
+<li><a href="#sample">Connect each request to the next</a>
+</li>
+<li><a href="#validation">Validation with Engineering</a>
+</li>
+<li><a href="#sources">Sources and related evidence</a>
+</li>
+</ul>
+</nav>
+<article class="reading">
+<section id="problem" aria-labelledby="problem-title">
+<h2 id="problem-title">Where the first request failed</h2>
+<p>I shadowed a developer using the watsonx API reference. The credential information was available across the docs, but the developer had to infer the order of requests. Their first request returned HTTP <code>401</code>.</p>
+</section>
+<section id="decision" aria-labelledby="decision-title">
+<h2 id="decision-title">Separate the deployment paths</h2>
+<p>I split IBM Cloud and Cloud Pak for Data into distinct workflows. I put the deployment choice before the credential steps so readers could follow the path that matched their environment.</p>
+<p>For IBM Cloud, I documented the exchange from API key to IBM Cloud Identity and Access Management (IAM) access token, then showed how to use that token with the project context.</p>
+</section>
+<section id="sample" aria-labelledby="sample-title">
+<h2 id="sample-title">Connect each request to the next</h2>
+<table>
+<caption>Cloud path summary</caption>
+<thead>
+<tr><th scope="col">Stage</th><th scope="col">What the guidance shows</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Choose the environment</th><td>Identify the matching deployment before following the instructions.</td>
+</tr>
+<tr><th scope="row">Get a token</th><td>Exchange the API key and identify the part of the response needed for the next call.</td>
+</tr>
+<tr><th scope="row">Make the request</th><td>Use the token with the project context.</td>
+</tr>
+<tr><th scope="row">Recover from failure</th><td>Compare the expected response with the error example and check when the token needs refreshing.</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>What I included in the rewrite</summary>
+<p>I added paired request and response examples, an authentication error scenario, and guidance on refreshing the token. The workflow summary above describes the documentation structure. Use the product reference for current implementation details.</p>
+</details>
+</section>
+<section id="validation" aria-labelledby="validation-title">
+<h2 id="validation-title">Validation with Engineering</h2>
+<p>I reviewed the request sequence with Engineering and checked that the terminology matched the product interface. A useful follow-up would be to observe developers completing the new flow and compare how often they reach the first authenticated request without help.</p>
+</section>
+<section id="sources" aria-labelledby="sources-title">
+<h2 id="sources-title">Sources and related evidence</h2>
+<ul>
+<li><a href="https://cloud.ibm.com/apidocs/watsonx-ai">IBM watsonx.ai API reference</a>
+</li>
+<li><a href="../ibm-docs.html">Related IBM documentation work</a>
+</li>
+</ul>
+</section>
+<nav class="next" aria-label="Related pages"><a href="work.html">All case studies</a><a href="confluent.html">Verify a first Kafka REST request</a><a href="ibm-docs.html">Write and maintain enterprise product documentation</a><a href="practice.html">Documentation practice</a>
+</nav>
+</article>
+</div>
+</main>
+<footer>
+<div class="shell footer-inner"><strong>Sara Elsharawy</strong>
+<nav aria-label="Contact and credentials"><a href="mailto:saraelsh13@gmail.com">Email Sara</a><a href="https://www.linkedin.com/in/saraelsharawy/">LinkedIn</a><a href="https://www.credly.com/users/sara-elsharawy">Credentials</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

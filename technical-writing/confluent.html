@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Resolve conflicting credential instructions and make the first read-only request an explicit success check.">
+<title>Verify a first Kafka REST request | Sara Elsharawy</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell bar"><a class="brand" href="../index.html">Sara Elsharawy</a><nav aria-label="Main navigation"><a href="../work.html" aria-current="location">Work</a><a href="../skills.html">Skills</a><a href="../tools.html">Tools</a><a href="../journey.html">Journey</a><a href="../editorial.html">Cohere Editorial</a></nav></div></header><div class="tech-nav"><nav class="shell" aria-label="Technical writing section"><a href="./">Technical writing</a><a href="work.html" aria-current="location">Case studies</a><a href="practice.html">Documentation practice</a></nav></div>
+<main id="main" tabindex="-1">
+<nav class="shell breadcrumb" aria-label="Breadcrumb">
+<ol>
+<li><a href="../index.html">Portfolio</a></li><li><a href="./">Technical writing</a>
+</li>
+<li><a href="work.html">Case studies</a>
+</li>
+<li aria-current="page">Verify a first Kafka REST request</li>
+</ol>
+</nav>
+<header class="page-head">
+<div class="shell">
+<p class="eyebrow">Confluent Cloud · Independent proposal</p>
+<h1>Verify a first Kafka REST request</h1>
+<p class="lede">Resolve conflicting credential instructions and make the first read-only request an explicit success check.</p>
+<dl class="facts">
+<div>
+<dt>Audience</dt>
+<dd>Developers new to Kafka REST</dd>
+</div>
+<div>
+<dt>My contribution</dt>
+<dd>Public docs audit and proposed rewrite</dd>
+</div>
+<div>
+<dt>Evidence</dt>
+<dd>Source comparison and sample procedure</dd>
+</div>
+</dl>
+</div>
+</header>
+<div class="shell layout">
+<nav class="toc" aria-labelledby="toc-label">
+<p id="toc-label">On this page</p>
+<ul>
+<li><a href="#problem">Where the quickstarts disagree</a>
+</li>
+<li><a href="#decision">How I decided what to update</a>
+</li>
+<li><a href="#sample">Proposed quickstart excerpt</a>
+</li>
+<li><a href="#validation">How I would validate the change</a>
+</li>
+<li><a href="#sources">Footnotes</a>
+</li>
+</ul>
+</nav>
+<article class="reading">
+<section id="problem" aria-labelledby="problem-title">
+<h2 id="problem-title">Where the quickstarts disagree</h2>
+<p>The Cloud quickstart starts with a Basic Kafka cluster. The Kafka REST quickstart tells command-line interface (CLI) readers to create a cluster-scoped key and Console readers to create a global key. Confluent’s key guide says global keys do not support Basic or Standard clusters.<sup><a id="ref-1" href="#note-1" aria-label="Footnote 1">[1]</a></sup>
+</p>
+<p>A developer who follows the Basic cluster path needs to reconcile those instructions before they can verify credentials. The REST quickstart already lists topics in Step 3, before creating a topic in Step 4. I would keep that sequence and explain what a successful response tells the developer.</p>
+</section>
+<section id="decision" aria-labelledby="decision-title">
+<h2 id="decision-title">How I decided what to update</h2>
+<p>I traced one task through the public docs: a developer starts with a Basic cluster, creates credentials, and tries to list topics. At each step I asked what decision the reader had to make, which source explained the product behavior, and where the answer would help them act.</p>
+<ol>
+<li><strong>Correct the instruction where the paths diverge.</strong> I compared the Console and CLI steps against the <a href="#note-1">API key guide</a>. The cluster type determines which key works, so I would state the Basic and Standard requirement before key creation and add a short hint at <strong>Resource scope</strong>. The full compatibility rules can stay in the guide, where a maintainer can update them in one place.</li>
+<li><strong>Keep the step that already works.</strong> The REST quickstart already asks readers to list topics before creating one. What would a developer conclude if the list came back empty? I would keep the request in place and explain the expected result beside it: HTTP <code>200</code> with an empty list is a successful read.</li>
+<li><strong>Give each failure a next action.</strong> I checked the <a href="#note-3">List Topics reference</a> to distinguish authentication from authorization errors. I would put a credential check beside <code>401</code> and a permissions check beside <code>403</code>, then link to the reference for the full response details.</li>
+</ol>
+<p>The source comparison identifies what needs an edit. Before release, I would <a href="#validation">verify the workflow with Engineering and test the revised instructions with first-time users</a>.</p>
+</section>
+<section id="sample" aria-labelledby="sample-title">
+<h2 id="sample-title">Proposed quickstart excerpt</h2>
+<p>Before you begin, have a Basic or Standard Kafka cluster and a user or service account with permission to list topics on it.</p>
+<ol>
+<li>In the Confluent Cloud Console, open <strong>API keys</strong> and select <strong>Add API key</strong>.</li>
+<li>Select the account that will own the key. Set an expiration if your organization requires one, then select <strong>Next</strong>.</li>
+<li>On <strong>Resource scope</strong>, select <strong>Kafka cluster</strong>. Choose the environment and cluster whose REST endpoint you’ll use, then select <strong>Next</strong>.</li>
+<li>Select <strong>Create API key</strong>. Save the key ID and secret securely before you select <strong>Complete</strong>.<sup><a id="ref-2" href="#note-2" aria-label="Footnote 2">[2]</a></sup></li>
+<li>Copy the cluster ID and Kafka REST endpoint. Encode the key ID and secret for HTTP Basic authentication, then send a List Topics request using those credentials and the same cluster ID.</li>
+</ol>
+<p><strong>Proposed help at Resource scope:</strong> For Basic or Standard, select <strong>Kafka cluster</strong> and choose your target cluster. Global keys don’t support these cluster types.</p>
+<p>HTTP <code>200</code> with a topic list confirms this read request succeeded. An empty list is a valid result for a new cluster. This check does not establish permission to create topics or publish records.<sup><a id="ref-3" href="#note-3" aria-label="Footnote 3">[3]</a></sup>
+</p>
+<details>
+<summary>View the request and recovery checks</summary>
+<pre><code>GET /kafka/v3/clusters/{cluster_id}/topics
+Host: {Kafka REST host}
+Authorization: Basic {encoded key and secret}</code>
+</pre>
+<table>
+<caption>Kafka REST responses</caption>
+<thead>
+<tr><th scope="col">Response</th><th scope="col">Next check</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row"><code>200</code></th><td>Confirm you requested the intended cluster. If you expected a topic, check for it in the list.</td>
+</tr>
+<tr><th scope="row"><code>401</code></th><td>Check that the key and secret match and the key applies to the cluster in the URL.</td>
+</tr>
+<tr><th scope="row"><code>403</code></th><td>Check whether the user or service account has permission to list topics on that cluster.</td>
+</tr>
+</tbody>
+</table>
+</details>
+</section>
+<section id="validation" aria-labelledby="validation-title">
+<h2 id="validation-title">How I would validate the change</h2>
+<ol>
+<li>Ask Engineering to verify both credential paths on a Basic cluster and confirm the success and error responses in a test environment.</li>
+<li>Give first-time Basic-cluster users the same task with the current and revised instructions. Compare the share who get HTTP <code>200</code> unaided. Count an empty list as success and track incorrect key scopes and recovery separately.</li>
+<li>If users still choose the wrong key, revise the guidance where they select the scope and repeat the task.</li>
+</ol>
+<p>I reviewed public documentation and the API reference. The excerpt and validation plan are independent proposals.</p>
+</section>
+<section id="sources" aria-labelledby="sources-title">
+<h2 id="sources-title">Footnotes</h2>
+<ol class="footnotes">
+<li id="note-1"><a href="https://docs.confluent.io/cloud/current/get-started/index.html">Quick Start for Confluent Cloud</a>; <a href="https://docs.confluent.io/cloud/current/kafka-rest/krest-qs.html">Kafka REST API Quick Start</a>; <a href="https://docs.confluent.io/cloud/current/security/authenticate/workload-identities/service-accounts/api-keys/overview.html">Use API Keys to Authenticate to Confluent Cloud</a>. <a href="#ref-1" aria-label="Return to footnote 1 reference">Return</a>
+</li>
+<li id="note-2"><a href="https://docs.confluent.io/cloud/current/security/authenticate/workload-identities/service-accounts/api-keys/manage-api-keys.html#add-an-api-key">Add an API key in Confluent Cloud</a>. <a href="#ref-2" aria-label="Return to footnote 2 reference">Return</a>
+</li>
+<li id="note-3"><a href="https://docs.confluent.io/cloud/current/ccloud/list-kafka-topics/">List Topics API reference</a>. <a href="#ref-3" aria-label="Return to footnote 3 reference">Return</a>
+</li>
+</ol>
+</section>
+<nav class="next" aria-label="Related pages"><a href="work.html">All case studies</a><a href="ibm-api.html">Onboard developers to the watsonx API</a><a href="marqeta-launch.html">Organize documentation for a unified payments API</a><a href="practice.html">Documentation practice</a>
+</nav>
+</article>
+</div>
+</main>
+<footer>
+<div class="shell footer-inner"><strong>Sara Elsharawy</strong>
+<nav aria-label="Contact and credentials"><a href="mailto:saraelsh13@gmail.com">Email Sara</a><a href="https://www.linkedin.com/in/saraelsharawy/">LinkedIn</a><a href="https://www.credly.com/users/sara-elsharawy">Credentials</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>
