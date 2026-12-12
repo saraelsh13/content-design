@@ -6,3 +6,19 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 button,input,select,textarea{font-family:inherit}
+
+/* Keep portfolio sections together as the header wraps. */
+@media screen {
+.top .brand{white-space:nowrap}
+.top nav[aria-label="Main navigation"]{gap:.25rem 1.05rem;align-items:center}
+.top nav[aria-label="Main navigation"] a{white-space:nowrap;display:inline-flex;align-items:center;min-height:40px}
+.top nav[aria-label="Main navigation"] [aria-current]{text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:2px}
+@media(max-width:1000px){
+header .top,header.top .bar{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;padding-block:.7rem}
+.top nav[aria-label="Main navigation"]{gap:.1rem .9rem}
+}}
+@media screen and (max-width:600px){
+.top nav[aria-label="Main navigation"]{column-gap:.68rem;font-size:.83rem}
+.top nav[aria-label="Main navigation"]::after{content:"";flex-basis:100%;order:1}
+.top nav[aria-label="Main navigation"] a:nth-child(n+5){order:2}
+}
