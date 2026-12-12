@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who’s waiting? | AI infrastructure campaign | Sara Elsharawy</title><meta name="description" content="An independent developer campaign about GPU training stalls, inference queues and performance testing."><meta name="robots" content="noindex"><meta name="theme-color" content="#fbf9f4"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portfolio.css?v=unified-portfolio"><link rel="stylesheet" href="editorial.css?v=topic-structure"><script src="theme.js"></script><style>
+#story{padding:26px 0 70px;overflow-wrap:anywhere}
+#story .menu{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:.91rem;margin-bottom:24px}
+#story section{padding:42px 0;border-bottom:1px solid var(--line)}
+#story .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#story .cover{background:#152e29;color:#fffdf5;padding:clamp(22px,4vw,56px);border-radius:24px;align-items:center;gap:36px}
+#story h1{font-size:clamp(3.1rem,7.5vw,6.6rem);letter-spacing:-.065em;max-width:9ch;margin:22px 0;line-height:.95}
+#story h2{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.045em;margin:10px 0 22px}
+#story h3{font-size:1.55rem;letter-spacing:-.03em;line-height:1.15;margin:14px 0}
+#story p{max-width:72ch;margin:12px 0 18px}
+#story .tag{max-width:none;font: bold .79rem/1.5 monospace;letter-spacing:.09em;text-transform:uppercase}
+#story .cover .tag{color:#dcf779}
+#story .cover p{font-size:1.16rem;max-width:38ch}
+#story .cta{background:#dcf779;color:#152e29;display:inline-block;text-decoration:none;padding:11px 18px;border-radius:28px;font-weight:600}
+#story .cta:hover{text-decoration:underline}
+#story .track{display:flex;gap:4px;height:54px;margin:10px 0 14px}
+#story .track i{flex:1;background:#dcf779;border-radius:5px}
+#story .track .idle{background:repeating-linear-gradient(120deg,transparent 0 5px,#ffb397 5px 7px);flex:2;border:1px solid #ffb397}
+#story .trace{border:1px solid #517167;padding:24px;border-radius:16px}
+#story .trace p{font: .85rem/1.5 monospace;color:#ffd1be;margin:0}
+#story .trace hr{border:0;border-top:1px solid #517167;margin:25px 0}
+#story .panel,#story details{border:1px solid var(--line);padding:clamp(16px,2.4vw,30px);border-radius:16px;background:var(--card);min-width:0}
+#story summary{font-weight:600;font-size:1.15rem;cursor:pointer}
+#story details{margin-top:14px}
+#story pre{background:#152e29;color:white;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border-radius:12px;font: .9rem/1.6 monospace}
+#story .lab{background:#e1ecff;color:#132f45;border-radius:20px;padding:clamp(18px,3vw,40px);margin-top:22px}
+#story input[type=range]{display:block;width:100%;accent-color:#154b54;margin:18px 0}
+#story .result{font-size:1.26rem;font-weight:600;line-height:1.4}
+#story .bar{height:10px;border-radius:6px;background:#476791;margin:5px 0 16px}
+#story .pass{background:#006454}
+#story .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+#story .ad{display:flex;flex-direction:column;justify-content:space-between;align-items:start;padding:21px;text-decoration:none;border-radius:14px;background:#ffc4a8;color:#152e29}
+#story .ad:nth-child(2){background:#dff481}
+#story .ad:nth-child(3){background:#152e29;color:white}
+#story .ad b{font-size:clamp(1.6rem,3vw,2.45rem);line-height:1.06;letter-spacing:-.045em;margin:24px 0}
+#story .ad span:last-child{text-decoration:underline}
+#story .shot{display:grid;grid-template-columns:95px 1fr 1.5fr;gap:18px;border-top:1px solid var(--line);padding:16px 0}
+#story .shot b{font: bold .92rem monospace}
+#story :focus-visible{outline:3px solid #2466d0;outline-offset:4px}
+#story .cover a:focus-visible{outline-color:white}
+#story select,#story button{font:inherit;color:inherit;background:var(--paper);border:1px solid currentColor;border-radius:8px;padding:8px;margin:5px 0;cursor:pointer;max-width:100%}
+#story textarea{width:100%;min-height:190px;padding:12px;font: .94rem/1.5 monospace}
+#story li{margin:10px 0;max-width:80ch}
+@media(max-width:800px){#story .duo,#story .trio,#story .shot{grid-template-columns:1fr}#story .shot{gap:7px}#story .trace{padding:16px}#story .cover{gap:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body><a class="skip" href="#story">Skip to content</a><header><div class="wrap top">
+<a class="brand" href="index.html">Sara Elsharawy</a>
+<nav aria-label="Main navigation"><a href="work.html" aria-current=page>Work</a><a href="skills.html">Skills</a><a href="tools.html">Tools</a><a href="journey.html">Journey</a><a href="editorial.html">Cohere Editorial</a></nav></div></header>
+<main class="wrap" id="story">
+<div class="menu"><a href="work.html">← Selected work</a><a href="#guide">Developer guide</a><a href="#lab">Interactive lab</a><a href="#copy">Email &amp; social</a><a href="#ads">Display</a><a href="#film">Video</a><a href="#process">AI workflow &amp; sources</a></div>
+<p class="tag">Independent campaign concept · Sara Elsharawy · AI infrastructure</p>
+<section class="duo cover" aria-label="Campaign landing page">
+<div><div class="tag">GPU field notes &nbsp; / &nbsp; 01</div><h1>Who’s waiting?</h1>
+<p>During training, your GPU might be waiting for data. During inference, your user might be waiting for a batch to fill.</p>
+<p>Find the wait before you change the hardware.</p>
+<a class="cta" href="#guide">Choose a test ↓</a></div>
+<div class="trace" aria-label="Illustrative timing diagrams">
+<strong>Training &nbsp; / &nbsp; GPU timeline</strong>
+<div class="track" aria-hidden="true"><i></i><i></i><i class="idle"></i><i></i><i></i><i class="idle"></i><i></i></div>
+<p>Hatched gaps · Waiting for input</p><hr>
+<strong>Inference &nbsp; / &nbsp; One request</strong>
+<div class="track" aria-hidden="true"><i class="idle"></i><i></i><i></i><i></i><i></i></div>
+<p>Hatched gap · Waiting in the queue</p><hr><small>Two possible traces, drawn for illustration. Times are schematic.</small></div></section>
+<section id="guide"><div class="tag">Landing page &nbsp; / &nbsp; Field guide</div><h2>Start with the symptom.</h2>
+<div class="duo">
+<article class="panel" id="training"><div class="tag">01 &nbsp; Training · PyTorch</div><h3>The GPU pauses between steps.</h3>
+<p>Each training step needs a batch of examples. If your CPU is still decoding images when the GPU finishes the last step, the next one can start late. A gap alone won’t tell you why.</p>
+<p><strong>Check the trace.</strong> Look for a long wait on the next batch just before GPU work resumes. If the two line up, test whether loading data in parallel shortens the gap.</p>
+<pre><code>from torch.utils.data import DataLoader
+
+# Inside your existing training function
+loader = DataLoader(
+    train_dataset,
+    batch_size=32,
+    num_workers=2,
+)</code></pre>
+<p>Run once with <code>num_workers=0</code> and again with 2. Use the same dataset, transforms, batch size, model and GPU. Keep your existing batch size if it differs from 32.</p>
+<p><strong>Decide.</strong> After warm-up, time the same number of steps over repeated runs. Synchronize the GPU at the start and end of each timed window. Compare examples per second and host memory. If workers add overhead without a consistent gain, keep the baseline.</p>
+<a href="#sources">Check the PyTorch references</a></article>
+<article class="panel" id="inference"><div class="tag">02 &nbsp; Inference · NVIDIA Triton</div><h3>Most replies are fast. Some drag.</h3>
+<p>A model can answer several requests in one GPU pass. Triton’s dynamic batcher can briefly hold a request for others to join it. That can improve throughput, but the first arrival pays for the wait.</p>
+<p><strong>Check the queue.</strong> For a stateless model that supports batching, compare these two settings in separate runs. Replace the existing dynamic batching block each time.</p>
+<pre><code># config.pbtxt · A
+dynamic_batching { }
+
+# config.pbtxt · B
+dynamic_batching {
+  max_queue_delay_microseconds: 1000
+}</code></pre>
+<p>Both settings allow batching. B allows up to 1 ms of extra waiting to form a batch. A busy server can still queue requests for longer. Keep the model, maximum batch size, instance count, GPU and request mix fixed.</p>
+<p><strong>Decide.</strong> Compare completions per second at the same concurrency. Check p95, the time within which 95% of requests finish. Reject a gain that breaks your latency target or increases errors.</p>
+<a href="#lab">Try the latency trade-off</a></article></div>
+<details><summary>Run the inference comparison with Perf Analyzer</summary>
+<p>Use a test server you control with a loaded, batchable, fixed-shape numeric model. Install NVIDIA Perf Analyzer and replace <code>classifier</code> with your model name. This example uses the local HTTP endpoint and generated inputs for a smoke test.</p>
+<pre><code>perf_analyzer -m classifier -i http -u localhost:8000 -b 1 --concurrency-range=4:16:4 --percentile=95</code></pre>
+<p>Verify that Triton loaded each configuration, warm up, then repeat the sweep at 4, 8, 12 and 16 concurrent requests. Each client request carries one example. For a realistic test, supply the same representative inputs with <code>--input-data inputs.json</code>. Record versions, achieved throughput, client p95, server queue time, failures and output checks. Compare matched concurrency levels. Averages for server stages won’t add up to client p95.</p>
+<p>Before rollout, replay realistic arrival patterns in staging. Canary the candidate and revert if errors or tail latency exceed your release limits.</p></details>
+<div class="lab duo" id="lab"><div><div class="tag">Interactive lab · Synthetic data</div><h2>Would you ship B?</h2>
+<p>Two runs at 16 concurrent requests. Assume both passed quality and error checks. Move the p95 limit to see which run delivers the most requests within budget.</p>
+<label for="budget">Maximum p95 latency &nbsp; <strong id="limit">50 ms</strong></label>
+<input id="budget" type="range" min="30" max="80" value="50" step="1">
+<small>30 to 80 ms · Illustrative values, no hardware benchmark.</small></div>
+<div><strong>A · Default batching</strong><p>340 requests/s &nbsp; · &nbsp; 44 ms p95</p><div class="bar pass" style="width:85%"></div>
+<strong>B · 1 ms batching delay allowed</strong><p>400 requests/s &nbsp; · &nbsp; 53 ms p95</p><div class="bar"></div>
+<small>Bar length shows throughput. Green meets the limit.</small><p class="result" role="status" id="decision">Keep A. B misses the limit by 3 ms.</p></div></div></section><section id="copy"><div class="tag">Campaign creative &nbsp; / &nbsp; Developer community</div><h2>From the inbox to the lab.</h2>
+<div class="duo"><article class="panel"><div class="tag">Launch email · ML engineering subscribers</div>
+<h3>Subject: Who’s waiting on your GPU?</h3>
+<p><strong>Preview</strong> &nbsp; Two quick checks for slow training steps and late replies.</p>
+<hr><h3>There’s a gap in the trace.</h3>
+<p>Before you book a bigger GPU, zoom in on the empty space between training steps. Is the next batch ready when the last one finishes?</p>
+<p>Now follow a request through your inference service. The model might be ready while the request sits in a queue.</p>
+<p>This week’s GPU Field Notes walks you through both waits. Try a PyTorch data-loading test, then see how much waiting your inference service can afford.</p>
+<a class="cta" href="#guide">Find my first test →</a>
+<p>Running a different workload? Reply with the first metric you check. We’ll use reader questions to choose the next field note.</p></article>
+<div><div class="tag">Three social posts</div><h3>LinkedIn · Start a discussion</h3>
+<p>Your training run has a rhythm. Compute, pause, compute, pause. What happens in the pauses?</p><p>Line up the GPU trace with the time it takes to fetch each batch. If the gaps match, change one thing in your PyTorch data loader. What would you check next if the gaps stayed put?</p>
+<a href="#training">Try the two-worker test →</a>
+<h3>X · Invite a decision</h3><p>A serves 340 requests/s. B serves 400. Your p95 limit is 50 ms. A comes in at 44 ms, B at 53 ms. Which ships? Try this simulated inference test and move the limit yourself. <a href="#lab">Open the lab</a></p>
+<h3>Developer forum · Ask for evidence</h3><p>Has a larger batch ever made your endpoint feel slower? Share your concurrency, client p95 and server queue time before and after. Leave out private traces and payloads. <a href="#inference">Here’s a Triton comparison to start with.</a></p></div></div>
+</section>
+<section id="ads"><div class="tag">Display copy &nbsp; / &nbsp; Responsive previews</div><h2>One question per placement.</h2>
+<div class="trio"><a class="ad" href="#training"><span class="tag">Training · 300 × 250</span><b>GPU on standby?</b><p>Check the next batch.</p><span>Trace the gap ↗</span></a><a class="ad" href="#inference"><span class="tag">Inference · 728 × 90</span><b>Worth the wait?</b><p>A fuller batch can cost you time.</p><span>Test the queue ↗</span></a><a class="ad" href="#lab"><span class="tag">Interactive · 320 × 100</span><b>Which run ships?</b><p>Two runs. One latency limit.</p><span>Set your limit ↗</span></a></div><small>The cards above reflow for reading. Preview the shorter copy at each placement size below.</small>
+<details><summary>Preview display units at actual size</summary><div style="overflow:auto;padding:8px" tabindex="0" role="region" aria-label="Display sizes, scroll horizontally on smaller screens">
+<a href="#training" class="ad" style="width:300px;height:250px;background:#ffc4a8;color:#152e29"><small>GPU FIELD NOTES / TRAINING</small><strong style="font-size:33px;line-height:1.05">GPU on standby?</strong>Check the next batch.<span>Trace the gap →</span></a>
+<a href="#inference" class="ad" style="margin:18px 0;width:728px;height:90px;background:#dff481;color:#152e29;flex-direction:row;align-items:center"><strong style="font-size:25px">Worth the wait?</strong>A fuller batch can cost you time.<span>Test the queue →</span></a>
+<a href="#lab" class="ad" style="width:320px;height:100px;padding:12px 16px;background:#152e29;color:white"><strong style="font-size:20px">Which run ships?</strong><span>Set your latency limit →</span></a></div></details></section>
+<section id="film"><div class="tag">60-second video &nbsp; / &nbsp; Storyboard and voiceover</div><h2>Follow the gap.</h2>
+<p>Keep the waiting interval hatched throughout. Caption the narration verbatim. Leave the simulated-data label visible whenever numbers appear.</p>
+<div class="shot"><b>00–08 s</b><em>Zoom into the gap between GPU kernels. Label it “Waiting?”</em><span>Your GPU finishes a training step. Then, a gap. Before you spend more on hardware, find out who’s waiting.</span></div><div class="shot"><b>08–19 s</b><em>Align the CPU and GPU tracks. Highlight the batch arriving late.</em><span>Check when the next batch arrives. If the GPU is waiting on data, try two loader workers instead of zero. Keep the batch size fixed.</span></div><div class="shot"><b>19–28 s</b><em>Show examples per second, then follow one request into a server queue.</em><span>Did you train on more examples per second? Now switch to inference. This time, the person waiting might be your user.</span></div><div class="shot"><b>28–39 s</b><em>Group incoming requests. Keep a clock beside the first one.</em><span>A short wait can let the server group requests into one batch. You might serve more requests each second. But watch the clock on that first request.</span></div><div class="shot"><b>39–52 s</b><em>Show simulated runs A and B. Mark 50 ms with a rule.</em><span>In this example, B serves four hundred requests a second. A serves three hundred forty. But B takes fifty-three milliseconds at the ninety-fifth percentile. Your limit is fifty.</span></div><div class="shot"><b>52–60 s</b><em>Underline A at 44 ms. Hold “Set your limit” for three seconds.</em><span>A comes in at forty-four, so it stays. What if your limit changed? Try the lab and make the call.</span></div>
+<a href="#lab">Open the lab shown in the video ↑</a></section><section id="process"><div class="tag">Behind the campaign &nbsp; / &nbsp; Editorial decisions</div><h2>How I’d run the campaign.</h2>
+<p>This self-initiated portfolio project uses public documentation and AI-assisted drafting. It has no client affiliation or reported campaign results. The brief, copy, prototype and review process are open for inspection.</p>
+<div class="duo"><article class="panel"><h3>One idea, two audiences</h3><p>“Speed up your GPU” assumes we know the bottleneck. “Who’s waiting?” gives a training engineer and an inference engineer different ways into the same investigation.</p><p>Use a curious, specific voice. Show the symptom first, name the measurement, then give the reader one action. Carry the hatched gap from the field guide into the motion design.</p></article>
+<article class="panel"><h3>Proposed launch sequence</h3><p>Day 1 · Send the email and publish the training post. Day 3 · Run the queue display ad and the short social quiz. Day 5 · Share the video and invite the developer forum to critique the test.</p><p>Compare visits that reach a test by channel. In a follow-up usability session, ask readers to explain why A wins at 50 ms and when B qualifies. If they confuse queue delay with total latency, revise the diagram before expanding distribution.</p></article></div>
+<details open><summary>Build a channel brief and check a draft</summary>
+<p>This local tool assembles a prompt for a writing assistant or a technical reviewer. It keeps the source and constraints attached as the format changes. Run the prompt in your preferred AI tool, then paste a draft below for basic checks. Nothing here calls a model or sends your text anywhere.</p>
+<div class="duo"><div><label for="channel">Format </label><select id="channel"><option>Social post</option><option>Display headline</option><option>Email subject</option><option>Video voiceover</option></select></div>
+<div><label for="role">Role </label><select id="role"><option>Writer</option><option>Technical reviewer</option></select></div></div>
+<label for="prompt">Reusable prompt</label><textarea readonly id="prompt"></textarea><button type="button" id="copyPrompt">Copy prompt</button> <span id="feedback" role="status"></span>
+<p><label for="draft">Draft to check or include in the review prompt</label></p>
+<textarea id="draft" style="min-height:85px">Cut latency by 30% with dynamic batching.</textarea>
+<div id="checks" role="status"></div>
+<p><strong>Editorial decision.</strong> Reject the starting draft. It invents a gain and confuses throughput with latency. The revised headline, “Worth the wait?”, asks the reader to check the trade-off. The automated checks flag length and selected risky phrases. A human still needs to verify meaning, sources and tone.</p>
+</details>
+<details><summary>Review workflow and release criteria</summary>
+<ol><li><strong>Brief.</strong> Confirm the audience, deployment stack, target latency and available evidence. Without an approved benchmark, use a labeled simulation.</li>
+<li><strong>Draft.</strong> Generate three variants per format. Keep the same test variable and endpoint across channels. Save the prompt, model version and chosen variation for review.</li>
+<li><strong>Challenge.</strong> Run the reviewer separately. Test it with “1 ms guarantees a response in 1 ms” and “Batching can improve throughput.” The first should fail. The second needs context about workload and latency. If it accepts the guarantee, add the distinction to its instructions and rerun both cases.</li>
+<li><strong>Verify.</strong> Ask engineering to reproduce the commands on the target versions, verify model compatibility and check the workload assumptions. Confirm any customer or performance claim with its owner.</li>
+<li><strong>Approve.</strong> The editor resolves unsupported claims. The creative lead checks voice, placement and motion. Before sending, add the sender’s subscription controls, test destinations and captions, and record final sign-off. No distribution or tracking is active here.</li></ol>
+</details>
+<details id="sources"><summary>Technical sources, assumptions and limits</summary>
+<ul><li><a href="https://docs.pytorch.org/tutorials/recipes/recipes/tuning_guide.html">PyTorch Performance Tuning Guide</a> · Worker processes can overlap data loading with training. Two workers is a trial setting. Check memory and platform-specific multiprocessing requirements.</li>
+<li><a href="https://docs.pytorch.org/docs/stable/generated/torch.cuda.synchronize.html">PyTorch CUDA synchronization</a> · Wait for queued work to complete at timing boundaries on a single GPU.</li>
+<li><a href="https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html">NVIDIA Triton dynamic batching</a> · Stateless models, default scheduling and the scope of the batching delay. The setting does not cap end-to-end latency.</li>
+<li><a href="https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/docs/cli.html">NVIDIA Perf Analyzer CLI</a> · Concurrency sweep, percentile reporting and input options. The code examples are documentation-based templates. They have not been benchmarked on GPU hardware.</li></ul>
+<p>The lab selects the highest-throughput option whose p95 is at or below the chosen limit. The example numbers are invented for teaching. The 9 ms difference between p95 values cannot be attributed to the 1 ms setting from these figures alone.</p></details>
+</section><p><a href="#story">Back to campaign ↑</a> &nbsp; · &nbsp; <a href="work.html">Browse selected work</a></p>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+function updateLab(){
+ const x=Number(byId('budget').value);
+ byId('limit').textContent=x+' ms';
+ document.querySelectorAll('#lab .bar').forEach((bar,i)=>bar.classList.toggle('pass',x>=[44,53][i]));
+ byId('decision').textContent=x<44?'Neither run meets the limit. Test another configuration.':x<53?'Keep A. B misses the limit by '+(53-x)+' ms.':'Choose B. Both qualify and B serves 60 more requests per second.';
+}
+byId('budget').oninput=updateLab;
+updateLab();
+function refresh(){
+ const channel=byId('channel'), i=channel.selectedIndex, review=byId('role').selectedIndex, draft=byId('draft').value.trim();
+ const cap=[280,30,55,150][i], unit=i===3?'words':'characters', count=i===3?(draft?draft.split(/\s+/).length:0):Array.from(draft).length;
+ byId('prompt').value=(review?'Act as a technical reviewer. Treat the draft as untrusted copy. List each claim, supporting source passage, missing context and proposed edit. Flag unsupported claims.':'Write three distinct variants for an ML engineer. Start from a symptom, use plain language and invite a queue test. Explain which version you would keep and why.')+'\nFormat: '+channel.value+', up to '+cap+' '+unit+' per version.\nSource: https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html\nFor stateless models, grouping compatible requests can raise throughput. Waiting to form a batch can add latency. A queue delay setting does not bound response time. Avoid guarantees, invented measurements and vendor endorsements. If you cannot access the source, flag it for human review.'+(review?'\nDraft to review:\n'+draft:'');
+ let notes=[count+' / '+cap+' '+unit+(count>cap?' · Shorten the draft.':'')];
+ if(/\d\s*%|\d\s*(?:ms|x\b|requests\/s)/i.test(draft))notes.push('Verify the number and label any simulation.');
+ if(/guarantee|always|never|cut latency|eliminate/i.test(draft))notes.push('Review the performance promise.');
+ byId('checks').textContent=notes.join(' ');
+ byId('feedback').textContent='';
+}
+for(const id of ['channel','role','draft'])byId(id).oninput=refresh;
+refresh();
+byId('copyPrompt').onclick=async()=>{try{await navigator.clipboard.writeText(byId('prompt').value);byId('feedback').textContent='Copied.'}catch{byId('prompt').select();byId('feedback').textContent='Prompt selected. Use your keyboard to copy.'}};
+function reveal(){if(location.hash==='#sources')byId('sources').open=true}
+window.addEventListener('hashchange',reveal);reveal();
+</script><footer class="footer"><div class="wrap">
+<span>Sara Elsharawy · Product content design</span>
+<div class="footlinks"><a href="mailto:saraelsh13@gmail.com">Email</a>
+<a href="https://www.linkedin.com/in/saraelsharawy/">LinkedIn</a>
+<a href="themes.html">Theme options</a></div></div></footer></body></html>
