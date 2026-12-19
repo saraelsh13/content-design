@@ -2,9 +2,9 @@ const menuToggle = document.querySelector(".cohere-nav-toggle");
 const portfolioNav = document.querySelector("#cohere-side-nav");
 
 if (menuToggle && portfolioNav) {
-  const compact = window.matchMedia("(max-width: 720px)");
+  const compact = window.matchMedia("all");
   const sidebar = menuToggle.closest(".cohere-sidebar");
-  const preference = "sara-cohere-navigation-open";
+  const preference = "sara-cohere-navigation-v3";
 
   let isOpen = false;
   try {
