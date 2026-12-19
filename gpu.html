@@ -45,10 +45,8 @@
 #story li{margin:10px 0;max-width:80ch}
 @media(max-width:800px){#story .duo,#story .trio,#story .shot{grid-template-columns:1fr}#story .shot{gap:7px}#story .trace{padding:16px}#story .cover{gap:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head>
-<body><a class="skip" href="#story">Skip to content</a><header><div class="wrap top">
-<a class="brand" href="index.html">Sara Elsharawy</a>
-<nav aria-label="Main navigation"><a href="work.html">Work</a><a href="skills.html">Skills</a><a href="tools.html">Tools</a><a href="journey.html">Journey</a><a href="editorial.html">Cohere Editorial</a><a href="gpu.html" aria-current="page">AI Campaign</a><a href="technical-writing/">DX Documentation</a></nav></div></header>
+</style><link rel="stylesheet" href="/content-design/sara-nav.css"></head>
+<body id="portfolio-top"><a class="skip" href="#story">Skip to content</a><div class="sara-bar" role="navigation" aria-label="Portfolio"><div class="sara-inner"><a href="/content-design/" aria-label="Sara Elsharawy, portfolio home">Sara Elsharawy</a><a href="/content-design/directory.html">All work</a><a href="/content-design/work.html">Content design</a><a href="/content-design/technical-writing/index.html">Technical writing</a><a href="/content-design/cohere.html" aria-current="location">Developer marketing</a><a href="/portfolio/research/">Research</a><a href="/content-design/journey.html">About</a><details><summary>Menu</summary><div><a href="/content-design/directory.html">All work</a><a href="/content-design/work.html">Content design</a><a href="/content-design/technical-writing/index.html">Technical writing</a><a href="/content-design/cohere.html" aria-current="location">Developer marketing</a><a href="/portfolio/research/">Research</a><a href="/content-design/journey.html">About</a></div></details></div></div>
 <main class="wrap" id="story">
 <div class="menu"><a href="work.html">← Selected work</a><a href="#guide">Developer guide</a><a href="#lab">Interactive lab</a><a href="#copy">Email &amp; social</a><a href="#ads">Display</a><a href="#film">Video</a><a href="#process">AI workflow &amp; sources</a></div>
 <p class="tag">Independent campaign concept · Sara Elsharawy · AI infrastructure</p>
@@ -158,7 +156,7 @@ dynamic_batching {
 <li><a href="https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/docs/cli.html">NVIDIA Perf Analyzer CLI</a> · Concurrency sweep, percentile reporting and input options. The code examples are documentation-based templates. They have not been benchmarked on GPU hardware.</li></ul>
 <p>The lab selects the highest-throughput option whose p95 is at or below the chosen limit. The example numbers are invented for teaching. The 9 ms difference between p95 values cannot be attributed to the 1 ms setting from these figures alone.</p></details>
 </section><p><a href="#story">Back to campaign ↑</a> &nbsp; · &nbsp; <a href="work.html">Browse selected work</a></p>
-</main>
+</main><div class="sara-trail"><a href="/content-design/directory.html">← All work</a><a href="/content-design/cohere.html">Developer marketing portfolio</a><a href="#portfolio-top">Back to top ↑</a></div>
 <script>
 const byId=id=>document.getElementById(id);
 function updateLab(){

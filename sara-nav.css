@@ -1,0 +1,13 @@
+.sara-bar,.sara-bar *{box-sizing:border-box}
+.sara-bar{background:#faf9f3;color:#1b3b31;border-bottom:1px solid #cbd4c9;position:relative;z-index:5;font:500 15px/1.45 system-ui,sans-serif;text-align:left;letter-spacing:normal}
+.sara-bar .sara-inner{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px;max-width:1200px;margin:0 auto;padding:14px 4%}
+.sara-bar a,.sara-bar summary{color:#1b3b31!important;font:inherit;letter-spacing:normal;text-transform:none;text-decoration:none;cursor:pointer;display:inline-block;padding:9px 0;background:none;border:0}
+.sara-bar a:first-child{font-weight:750;margin-right:auto;font-size:18px}
+.sara-bar a[aria-current],.sara-bar a:hover,.sara-bar summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.sara-bar a:focus-visible,.sara-bar summary:focus-visible{outline:3px solid #ba6329;outline-offset:3px}
+.sara-bar details{border:none;background:none;color:inherit;margin:0;padding:0;width:100%;display:none}
+.sara-bar summary{display:list-item;list-style:revert}
+@media(max-width:940px){.sara-bar .sara-inner{gap:0 18px;padding-block:8px}.sara-bar .sara-inner>a:first-child{width:100%}.sara-bar a{font-size:14px;padding:7px 0}}
+@media(max-width:580px){.sara-bar .sara-inner{display:grid;grid-template-columns:1fr auto}.sara-bar .sara-inner>a:not(:first-child){display:none}.sara-bar details{display:block;width:auto}.sara-bar details div{position:absolute;top:100%;left:0;right:0;background:#faf9f3;padding:0 5% 15px;box-shadow:0 10px 15px #102c221a}.sara-bar details div a{display:block;padding:12px 0;font-size:16px;border-top:1px solid #cbd4c9}}
+.sara-bar .sara-inner{max-width:1260px}.sara-bar details summary:after{content:none}.sara-bar .sara-inner a{white-space:nowrap}.sara-trail{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;background:#faf9f3;color:#1b3b31;border-top:1px solid #ccd8cc;padding:18px 5%;font:600 15px/1.5 system-ui,sans-serif}.sara-trail a{color:inherit;text-decoration:underline;text-underline-offset:4px}body .skip:focus{z-index:100}.sara-bar .sara-inner details div a:first-child{font-weight:500} 
+@media(max-width:1050px){.sara-bar .sara-inner{gap:0 16px}.sara-bar a{font-size:14px}}
