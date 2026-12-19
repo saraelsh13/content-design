@@ -24,7 +24,7 @@
  filter.querySelector('[role=status]').textContent=cards.filter(c=>!c.hidden).length+' projects';
  }
  buttons.forEach(btn=>btn.addEventListener('click',()=>select(btn)));
- select(buttons[0]);
+ select(new URLSearchParams(location.search).get("topic")==="content-design"?buttons[3]:buttons[0]);
  }
  const context=new URLSearchParams(location.search).get('from');
  if(context==='work'||context==='ibm'||context==='docs'||context==='cohere'){
