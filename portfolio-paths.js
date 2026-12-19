@@ -28,7 +28,7 @@
  }
  const context=new URLSearchParams(location.search).get('from');
  if(context==='work'||context==='ibm'||context==='docs'||context==='cohere'){
- const [title,href]={work:['Selected work','work.html'],ibm:['IBM portfolio','ibm.html'],docs:['Technical writing','technical-writing/'],cohere:['Developer marketing','cohere.html']}[context];
+ const [title,href]={work:['Selected work','work.html'],ibm:['IBM portfolio','ibm.html'],docs:['Technical writing','technical-writing/'],cohere:['Developer Marketing','cohere.html']}[context];
  document.querySelectorAll('[data-sx-return]').forEach(a=>{a.textContent='Back to '+title;a.href='/content-design/'+href});
  }
 })();
